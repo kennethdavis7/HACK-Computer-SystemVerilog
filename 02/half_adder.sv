@@ -11,5 +11,7 @@ module half_adder(
 );
 
     // Put your code here
+    xor_n2t xor0(a, b, sum);
+    and_n2t and0(a, b, carry);
 
 endmodule

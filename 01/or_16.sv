@@ -10,5 +10,12 @@ module or_16(
 );
 
     // Put your code here
+    genvar i;
+
+    generate
+      for(i = 0; i < 16; i++) begin
+        or_n2t or_1 (a[i], b[i], out[i]);
+      end
+    endgenerate
 
 endmodule

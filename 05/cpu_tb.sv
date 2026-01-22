@@ -1,4 +1,4 @@
-`include "cpu_jopdorp_optimized.sv"
+`include "cpu.sv"
 
 module cpu_tb();
     reg  [15:0] inM;
@@ -10,7 +10,7 @@ module cpu_tb();
     wire [14:0] addressM;
     wire [14:0] pc;
 
-    cpu_jopdorp_optimized u1(inM, instruction, reset, clock, outM, writeM, addressM, pc);
+    cpu u1(inM, instruction, reset, clock, outM, writeM, addressM, pc);
 
     task assert_else_error(
             reg [15:0] exp_outM, 
@@ -23,8 +23,8 @@ module cpu_tb();
           writeM ==? exp_writeM &&
           (addressM ==? exp_addressM || addressM === exp_addressM) &&
           pc ==? exp_pc &&
-          (u1.d ==? exp_d_register_out ||
-          u1.d === exp_d_register_out)) else begin
+          (u1.in_alu_1 ==? exp_d_register_out ||
+          u1.in_alu_1 === exp_d_register_out)) else begin
             $error("clock %b, inM %b instruction %b reset %b (real exp, \noutM %b %b \nwriteM %b %b \naddressM %b %b \npc %b %b \nd_register_out %b %b \n)",
                 clock,
                 inM, 
@@ -38,7 +38,7 @@ module cpu_tb();
                 exp_addressM,
                 pc,
                 exp_pc,
-                u1.d,
+                u1.in_alu_1,
                 exp_d_register_out,
              );
         end

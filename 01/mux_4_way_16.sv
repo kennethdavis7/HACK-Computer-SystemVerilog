@@ -13,5 +13,10 @@ module mux_4_way_16(
 );
 
     // Put your code here
+    wire [15:0] mux_ab;
+    wire [15:0] mux_cd;
+    mux_16 mux16_0(a, b, select[0], mux_ab);
+    mux_16 mux16_1(c, d, select[0], mux_cd);
+    mux_16 mux16_2(mux_ab, mux_cd, select[1], out);
 
 endmodule

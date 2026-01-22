@@ -11,5 +11,11 @@ module dmux(
 );
 
     // Put your code here
+    wire not_s;
+    
+    not_n2t not0(select, not_s);
+
+    and_n2t and0(not_s, in, a);
+    and_n2t and1(select, in, b);
 
 endmodule

@@ -9,5 +9,12 @@ module not_16(
 );
 
     // Put your code here
+    genvar i;
+
+    generate
+        for(i = 0; i < 16; i++) begin
+            not_n2t not_1(in[i], out[i]);
+        end
+    endgenerate
 
 endmodule

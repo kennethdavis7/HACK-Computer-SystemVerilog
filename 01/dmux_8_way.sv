@@ -17,5 +17,9 @@ module dmux_8_way(
 );
 
     // Put your code here
+    wire dmux2_0, dmux2_1;
+    dmux dmux_2_0(in, select[2], dmux2_0, dmux2_1);
+    dmux_4_way dmux_4_0(dmux2_0, select[1:0], a, b, c, d);
+    dmux_4_way dmux_4_1(dmux2_1, select[1:0], e, f, g, h);
 
 endmodule

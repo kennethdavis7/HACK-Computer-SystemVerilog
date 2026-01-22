@@ -11,5 +11,11 @@ module register_n2t(
 );
 
     // Put your code here
+    genvar i;
+    generate
+        for(i = 0; i < 16; i++) begin
+            bit_n2t bit_1(in[i], load, clk, out[i]);
+        end
+    endgenerate
 
 endmodule

@@ -17,5 +17,9 @@ module mux_8_way_16(
 );
 
     // Put your code here
+    wire [15:0] mux_4_way_16_out_0, mux_4_way_16_out_1;
+    mux_4_way_16 mux_4_way_16_0(a,b,c,d,select[1:0],mux_4_way_16_out_0);
+    mux_4_way_16 mux_4_way_16_1(e,f,g,h,select[1:0],mux_4_way_16_out_1);
+    mux_16 mux_16_0(mux_4_way_16_out_0, mux_4_way_16_out_1, select[2], out);
 
 endmodule

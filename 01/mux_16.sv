@@ -11,5 +11,11 @@ module mux_16(
 );
 
     // Put your code here
+    genvar i;
+    generate
+      for(i = 0; i < 16; i++) begin
+        mux mux_1(a[i], b[i], select, out[i]);
+      end
+    endgenerate
 
 endmodule

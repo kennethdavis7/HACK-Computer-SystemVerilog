@@ -13,5 +13,11 @@ module dmux_4_way(
 );
 
     // Put your code here
+    wire dmux_ab;
+    wire dmux_cd;
+
+    dmux dmux0(in, sel[1], dmux_ab, dmux_cd);
+    dmux dmux1(dmux_ab, sel[0], a, b);
+    dmux dmux2(dmux_cd, sel[0], c, d);
 
 endmodule

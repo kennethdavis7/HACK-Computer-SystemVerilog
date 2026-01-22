@@ -23,6 +23,13 @@ void step()
  	top->eval();
  }
 
+void doReset()
+{
+    top->reset = 1;
+	step();
+    top->reset = 0;
+}
+
 int handleInput()
 {
 	SDL_Event event;
@@ -33,6 +40,10 @@ int handleInput()
 	 	case SDL_KEYDOWN:
 	 		if (event.key.keysym.sym == SDLK_ESCAPE)
 	 			return -2;
+			if (event.key.keysym.sym == SDLK_r) {
+				doReset();
+				break;
+			}
 	 		if (event.key.keysym.sym == SDLK_LEFT)
 				top->computer->memory->scancode = 130;
 	 		else if (event.key.keysym.sym == SDLK_RIGHT)
@@ -51,13 +62,13 @@ int handleInput()
  void initVideo()
  {
  	SDL_Init(SDL_INIT_VIDEO);
- 	SDL_Window *window = SDL_CreateWindow("N2T Computer - SDL", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 640, 480, 0);
+ 	SDL_Window *window = SDL_CreateWindow("N2T Computer - SDL", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 512, 256, 0);
  	renderer = SDL_CreateRenderer(window, -1, 0);
  }
 
  void drawScreen()
  {
-	uint16_t *smem = top->computer->memory->screen->memory;
+	uint16_t *smem = &top->computer->memory->screen->memory[0];
 	for (int y = 0; y < 256; y++) {
 		uint16_t *row = &smem[y << 5];
 		int x = 0;
@@ -89,12 +100,12 @@ int handleInput()
 int main( int argc, char* args[] )
 {
 	top = new Vcomputer;
-	// ifstream rom("fill.hack");
-	ifstream rom("pong.hack");
+	ifstream rom("fill.hack");
+	// ifstream rom("pong.hack");
 	assert(rom);
 
 	string line;
-	uint16_t *mem = (uint16_t *)top->computer->rom->memory;
+	uint16_t *mem  = &top->computer->rom->memory[0];
 	int i;
 	for (i = 0;; i++) {
 		rom >> line;

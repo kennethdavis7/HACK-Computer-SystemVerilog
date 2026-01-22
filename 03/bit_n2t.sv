@@ -14,5 +14,8 @@ module bit_n2t(
 );
 
     // Put your code here
+    wire in_dff;
+    mux mux_0(out, in, load, in_dff);
+    dff dff_0(in_dff, clk, out);
 
 endmodule
